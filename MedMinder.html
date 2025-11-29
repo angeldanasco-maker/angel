@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedMinder App - Never Miss a Dose Again</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50; /* Green */
+            --secondary-color: #2196F3; /* Blue */
+            --accent-color: #FFC107; /* Amber */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #ffffff;
+            --bg-dark: #f0f8f0; /* Light green-ish tint */
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 2.8em; }
+        h2 { font-size: 2.2em; }
+        h3 { font-size: 1.6em; }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        /* Page Content Sections (initially hidden except home) */
+        .page-content-section {
+            display: none; /* All content sections are hidden by default */
+            min-height: calc(100vh - 100px); /* Ensure sections fill viewport height */
+            padding-top: 20px; /* Adjust if needed to clear fixed header */
+        }
+        #home-content {
+            display: block; /* Home content is visible by default */
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        #hero .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            color: var(--primary-color);
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #1976D2; /* Darker blue */
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+            text-decoration: none;
+        }
+
+        .hero-image img {
+            max-width: 350px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--bg-dark);
+        }
+
+        section h2 {
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-size: 2.5em;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .feature-item h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+
+        .feature-item p {
+            font-size: 1em;
+            color: var(--text-dark);
+        }
+
+        .feature-image {
+            margin-bottom: 20px;
+        }
+
+        .feature-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+
+        /* How It Works */
+        .how-it-works-step {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 60px;
+            text-align: left;
+            flex-direction: column; /* Default for mobile */
+        }
+
+        .how-it-works-step:nth-child(even) {
+            flex-direction: column; /* Default for mobile */
+        }
+
+        .how-it-works-step .step-text {
+            flex: 1;
+        }
+
+        .how-it-works-step .step-image {
+            flex: 1;
+            max-width: 400px; /* Limit image width */
+        }
+
+        .how-it-works-step .step-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .how-it-works-step h3 {
+            color: var(--secondary-color);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            padding: 80px 0;
+        }
+
+        #testimonials h2 {
+            color: var(--accent-color);
+        }
+
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch; /* for smooth scrolling on iOS */
+        }
+
+        .testimonial-item {
+            flex: 0 0 350px; /* Fixed width, non-growing */
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+            text-align: left;
+            scroll-snap-align: start;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .testimonial-item .author {
+            font-weight: 600;
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+
+        /* Our Team Section */
+        #team-page { /* Renamed for clarity as it's a "page" now */
+            background-color: var(--bg-light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #team-page h2 {
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        .team-member {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-light);
+        }
+
+        .team-member h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        .team-member .role {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .team-member p {
+            font-size: 0.95em;
+            color: var(--text-dark);
+        }
+
+        /* Contact Page Section */
+        #contact-page { /* Renamed for clarity as it's a "page" now */
+            background-color: var(--bg-dark);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        #contact-page h2 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        #contact-page p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        #contact-page a {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        #contact-page a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links-contact {
+            margin-top: 30px;
+        }
+
+        .social-links-contact a {
+            color: var(--primary-color);
+            margin: 0 15px;
+            font-size: 2em;
+            transition: color 0.3s ease;
+        }
+
+        .social-links-contact a:hover {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 20px 0; /* Reduced padding as contact is a separate page now */
+            text-align: center;
+            font-size: 0.9em;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .hero-content h1 {
+                font-size: 4.5em;
+            }
+
+            #hero .container {
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
+            }
+
+            .hero-content {
+                text-align: left;
+            }
+
+            .cta-buttons {
+                justify-content: flex-start;
+            }
+
+            .how-it-works-step {
+                flex-direction: row;
+            }
+
+            .how-it-works-step:nth-child(even) {
+                flex-direction: row-reverse; /* Image on left for even steps */
+            }
+
+            .testimonial-carousel {
+                justify-content: center; /* Center items when there's enough space */
+            }
+        }
+
+        @media (max-width: 767px) {
+            header .container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+            }
+
+            nav ul li {
+                margin: 0 10px;
+            }
+
+            h1 { font-size: 2.2em; }
+            h2 { font-size: 1.8em; }
+            h3 { font-size: 1.3em; }
+
+            #hero {
+                padding: 60px 0;
+                min-height: unset;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8em;
+            }
+
+            .hero-content p {
+                font-size: 1.1em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .feature-item {
+                text-align: center;
+            }
+
+            .feature-item h3 {
+                font-size: 1.2em;
+            }
+
+            .testimonial-item {
+                flex: 0 0 90%; /* Occupy more width on smaller screens */
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">MedMinder</div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="home-content">Home</a></li>
+                    <li><a href="#" data-page="team-page">Our Team</a></li>
+                    <li><a href="#" data-page="contact-page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="home-content" class="page-content-section">
+            <section id="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Never Miss a Dose Again with MedMinder.</h1>
+                        <p>Your ultimate companion for managing medications, reminders, and health tracking, all in one intuitive app.</p>
+                        <div class="cta-buttons">
+                            <a href="https://www.bing.com/ck/a?!&&p=61ecf37cad46ff574d05de9b0990e1061d4f47a831ecb333bd064bbcdd7cfe7aJmltdHM9MTc2NDI4ODAwMA&ptn=3&ver=2&hsh=4&fclid=0b53eabb-900f-65d7-2571-fcfc91e064ab&psq=app+store&u=a1aHR0cHM6Ly93d3cuYXBwbGUuY29tL2FwcC1zdG9yZS8" target="_blank" class="btn">Download on the App Store</a>
+                            <a href="https://www.bing.com/ck/a?!&&p=8c8b47c1f39c45fd02f435262b65fd7865960d0c5a16b1f3d856536cfd13982bJmltdHM9MTc2NDI4ODAwMA&ptn=3&ver=2&hsh=4&fclid=0b53eabb-900f-65d7-2571-fcfc91e064ab&psq=google+play&u=a1aHR0cHM6Ly9wbGF5Lmdvb2dsZS5jb20v" target="_blank" class="btn btn-secondary">Get it on Google Play</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://scontent.fcrk2-3.fna.fbcdn.net/v/t1.15752-9/590942197_2085837635601567_2754779226653325265_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeHKYZqr1sjjovPQkU3b25aMJbrzdk42BQgluvN2TjYFCCyCpNm6GqvJ08P-dUZ_HtdAnXVloBoch1NbOj0OdCEQ&_nc_ohc=K5a8uMO7d9wQ7kNvwH237gA&_nc_oc=Adlg3YG2PvjoD6zFIFro9ySCAVcCB1fERgsPoqVBFyQJdDj8_HEnzW5l5ASNx7Mi2Po&_nc_zt=23&_nc_ht=scontent.fcrk2-3.fna&oh=03_Q7cD3wF2lz1IZ8oBVh1jVoXV3ZxjCC1ruqRtDhotqPo6bJ9nNQ&oe=6951FAB1" alt="MedMinder App Screenshot on Phone">
+                    </div>
+                </div>
+            </section>
+
+            <section id="features">
+                <div class="container">
+                    <h2>Key Features Designed for Your Well-being</h2>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-image">
+                                <img src="https://image.winudf.com/v2/image/Y29tLmN1c2VqdS5yZW1pbmRlcl9zY3JlZW5zaG90c18wXzgyMjAwOGZk/screen-0.jpg?fakeurl=1&type=.jpg" alt="Smart Reminders">
+                            </div>
+                            <h3>Smart Reminders</h3>
+                            <p>Receive timely and customizable reminders for all your medications. Never worry about forgetting a dose.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-image">
+                                <img src="https://freeappsforme.com/wp-content/uploads/2023/03/Medisafe-Medication-Management-12-screen-2-788x1706.jpeg" alt="Medication Tracking">
+                            </div>
+                            <h3>Comprehensive Tracking</h3>
+                            <p>Log your doses, track your adherence, and monitor your progress effortlessly. View detailed history and reports.</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-image">
+                                <img src="https://tse4.mm.bing.net/th/id/OIP.vha6dR4hguzQjKOJVRHAFwHaM9?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Family Support">
+                            </div>
+                            <h3>Family & Caregiver Support</h3>
+                            <p>Easily manage medications for loved ones. Share schedules and progress with caregivers for added peace of mind.</p>
+                        </div>
+                      
+                    </div>
+                </div>
+            </section>
+
+            <section id="how-it-works">
+                <div class="container">
+                    <h2>How MedMinder Simplifies Your Health</h2>
+                    <div class="how-it-works-wrapper">
+                        <div class="how-it-works-step">
+                            <div class="step-text">
+                                <h3>1. Add Your Medications</h3>
+                                <p>Quickly and easily input all your medications, dosage, frequency, and specific instructions. Our intuitive interface makes setup a breeze.</p>
+                            </div>
+                            <div class="step-image">
+                                <img src="https://flutterawesome.com/content/images/2022/12/Code-2022-07-12-49.jpg" alt="Add Medications">
+                            </div>
+                        </div>
+                        <div class="how-it-works-step">
+                            <div class="step-image">
+                                <img src="https://hindi.cdn.zeenews.com/hindi/sites/default/files/2018/08/27/278979-medicine-reminder-app.jpg" alt="Receive Reminders">
+                            </div>
+                            <div class="step-text">
+                                <h3>2. Get Smart Reminders</h3>
+                                <p>MedMinder sends you timely notifications to take your medication. Customize your alerts with different sounds and snooze options.</p>
+                            </div>
+                        </div>
+                        <div class="how-it-works-step">
+                            <div class="step-text">
+                                <h3>3. Track & Review</h3>
+                                <p>Log each dose with a simple tap. View your adherence history, generate reports, and share with your doctor or caregiver.</p>
+                            </div>
+                            <div class="step-image">
+                                <img src="https://topflightapps.com/wp-content/uploads/2022/02/medication-tracking-app-concept.png" alt="Track & Review">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testimonials">
+                <div class="container">
+                    <h2>What Our Users Are Saying</h2>
+                    <div class="testimonial-carousel">
+                        <div class="testimonial-item">
+                            <p>"MedMinder has been a lifesaver! I used to constantly forget my evening pills, but now I get a gentle reminder every time. Highly recommend!"</p>
+                            <div class="author">- Sarah L., Daily User</div>
+                        </div>
+                        <div class="testimonial-item">
+                            <p>"Managing my elderly mother's medications was a constant worry. MedMinder allows me to set her schedule and even get notifications when she takes her meds. Truly invaluable."</p>
+                            <div class="author">- David K., Caregiver</div>
+                        </div>
+                        <div class="testimonial-item">
+                            <p>"The best medication reminder app I've used. Simple, clean interface, and the refill reminders are a game-changer. No more last-minute pharmacy runs!"</p>
+                            <div class="author">- Emily R., Chronic Condition Patient</div>
+                        </div>
+                        <div class="testimonial-item">
+                            <p>"Finally an app that understands. The ability to track symptoms alongside medication intake is incredibly helpful for my doctor's appointments."</p>
+                            <div class="author">- Michael B., Health Enthusiast</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cta-bottom">
+                <div class="container">
+                    <h2>Ready to Take Control of Your Health?</h2>
+                    <p>Join thousands of users who trust MedMinder to manage their medications with ease and confidence.</p>
+                    <a href="[YOUR APP STORE LINK]" target="_blank" class="btn">Get MedMinder Now!</a>
+                </div>
+            </section>
+        </div> <div id="team-page" class="page-content-section">
+            <section>
+                <div class="container">
+                    <h2>Meet Our Dedicated Team</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://scontent.fcrk2-4.fna.fbcdn.net/v/t39.30808-6/481212880_1779734042870256_7495773609963251324_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGFRD8rVvXDgoQ7JSQ2sSaO8t8yBM1AdH_y3zIEzUB0f-i90ubsw9t9N58GiI3R0qlUmJNLn2h2mtQbYwxVcp03&_nc_ohc=be5ivVv-KxgQ7kNvwFoRZ4Y&_nc_oc=Adm6DrDaWx4-_s0qIZCrnkRARdAPoo8aWmjGg5w5T72IZCHvEmB56UdLXssf0ikEuz4&_nc_zt=23&_nc_ht=scontent.fcrk2-4.fna&_nc_gid=euGqkLUYh49vlBq5vyMgyw&oh=00_Afj1arw7DukB-Omdal8KXy9j2yVTaWAelRglZmHU6X5kRQ&oe=693071CC" alt="Team Member 1">
+                            <h3>Angela Danasco</h3>
+                            <span class="role">Lead Developer</span>
+                            <p>Angela is the visionary behind MedMinder's robust backend and seamless functionality. Her passion for accessible health tech drives our innovation.</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://scontent.fcrk4-1.fna.fbcdn.net/v/t39.30808-6/485378219_646554091641220_3575048678301960941_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGJ4h4JHlM_HBBmJsFxo49mWiwHLjM5UwtaLAcuMzlTC_VbrtJXkA_tVUVcu653oAI4jQhIsdYVuXXz-wFfEHeb&_nc_ohc=Vrrj7QDtv04Q7kNvwFteQpc&_nc_oc=AdnEea1GSdqLGKhdlLwJqe03VIlZe6OrUUwfMGXtMCdhm3h-I3RCIC5Z1zrH09rhD2I&_nc_zt=23&_nc_ht=scontent.fcrk4-1.fna&_nc_gid=MBRVCkJ5_VMpAITIlkU9bQ&oh=00_AfjL33eDupR0EVz4ApR-LeuqAcfZBwZ1l1zXrPg_a-t75w&oe=6930652F" alt="Team Member 2">
+                            <h3>Gelene Penaflorida</h3>
+                            <span class="role">UI/UX Designer</span>
+                            <p>Gelene crafts the intuitive and user-friendly experience of MedMinder. Her designs ensure the app is easy and pleasant to use for everyone.</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://scontent.fcrk2-2.fna.fbcdn.net/v/t39.30808-6/577346111_1532380557911380_2941266402316537567_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeHtKD7Fs1bYdyCDMKXtiE4B4snc6ODSZ4biydzo4NJnhnSUMmgFsiRpvO9yGDMEbhh50MkEmpRo44zl1x_GZAu4&_nc_ohc=zyWbT-dzPxgQ7kNvwHvQSWp&_nc_oc=Adn0zsSJrGbVgMKU_GaKZndIv_SrBVPTBZwVSasr2RqQ_KwiBkbwhY_j1ZOVh1NzRMo&_nc_zt=23&_nc_ht=scontent.fcrk2-2.fna&_nc_gid=EJBcpb1WRrswuhWkIZLR8Q&oh=00_AfhSUFtdMYuucDA28GlljwVzn2NDb0ZjlXP6VxKIrT1etg&oe=69305193" alt="Team Member 3">
+                            <h3>Angel Mae Fernando</h3>
+                            <span class="role">Marketing Specialist</span>
+                            <p>Angel is responsible for spreading the word about MedMinder. Her strategies connect our app with those who need it most.</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="data:application/octet-stream;base64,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" alt="Team Member 4">
+                            <h3>Shaira Anne Pacifico</h3>
+                            <span class="role">Community Outreach</span>
+                            <p>Shaira builds relationships with healthcare providers and patient communities, ensuring MedMinder meets real-world needs.</p>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://scontent.fcrk4-2.fna.fbcdn.net/v/t39.30808-6/480708598_656310510198130_4861791609996669132_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHv5tzs-mnHDaHIQG5J5BtzJsUqNGIpAXMmxSo0YikBc6elZMXIpVYzL5rLVwnv0E9E4M3P-F-Amx6RXttZwRG-&_nc_ohc=u27rQDRX9wYQ7kNvwErEx_n&_nc_oc=AdnLuHORlEKt7WzVZXSKCaR11cdE3f1rHRXshObaC6jqsI6WTNOwFXJowSFiZUECqpg&_nc_zt=23&_nc_ht=scontent.fcrk4-2.fna&_nc_gid=b3BJ1jnWY6-joYjsy0WKdg&oh=00_AfjlofYz2dSZLs3UrI9tOyEb1QcllyT5RA8OY4Hk15AeAg&oe=693068AD" alt="Team Member 5">
+                            <h3>Jayson Supresencia</h3>
+                            <span class="role">Product Manager</span>
+                            <p>Jaysonoversees the development lifecycle of MedMinder, ensuring our product evolves to best serve our users.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div> <div id="contact-page" class="page-content-section">
+            <section>
+                <div class="container">
+                    <h2>Get in Touch with MedMinder</h2>
+                    <p>We'd love to hear from you! Whether you have questions, feedback, or need support, our team is here to help.</p>
+                    <p>Email us directly: <a href="mailto:themedminder@gmail.com">themedminder@gmail.com</a></p>
+                    <p>Call us: <a href="tel:1234-5689-123">1234-5689-123</a></p>
+		    <p>Facebook Page: <a href="The MedMinder">The MedMinder </a></p>
+                 
+                    <div class="social-links-contact">
+                        <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.bing.com/ck/a?!&&p=c3c1e2219457fc8dda5d728b0d6eaa8ccb6c3a41ec0816bcf2c39ed386ad7c0fJmltdHM9MTc2NDI4ODAwMA&ptn=3&ver=2&hsh=4&fclid=0b53eabb-900f-65d7-2571-fcfc91e064ab&u=a1L3NlYXJjaD9GT1JNPUtDRVhQTCZxPXR3aXR0ZXIlMmMraW5jLiZmaWx0ZXJzPXNpZDoiYWZhNGFjOGYtMTMyYi00NDE5LWI2NTUtYjkyZTM2OGM3NWNlIitsaXRlOiIuUzJOa1VtVnNZWFJwYjI1ZVl6UTNaR0UzT0dJdE5HWmtaaTB6TWprM0xUYzJNV1V0TnpRME16azNNRFppWTJFeFhsNWVYaVJGYm5ScGRIa3lYMlZ1Ig" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.bing.com/ck/a?!&&p=66d23872f9c0ffc6ba149f4916c5eb1aaa1c6a0252f0180cc804cf9fb2168c05JmltdHM9MTc2NDI4ODAwMA&ptn=3&ver=2&hsh=4&fclid=0b53eabb-900f-65d7-2571-fcfc91e064ab&u=a1L3NlYXJjaD9GT1JNPUtDRVhQTCZxPUluc3RhZ3JhbSZmaWx0ZXJzPXNpZDoiYTIxMTNkMjYtNzk3Ni1kZjU3LTI0MWYtNzdiN2JiYjFiNGY3IitsaXRlOiIuUzJOa1VtVnNZWFJwYjI1ZVl6UTNaR0UzT0dJdE5HWmtaaTB6TWprM0xUYzJNV1V0TnpRME16azNNRFppWTJFeFhsNWVYaVJGYm5ScGRIa3lYMlZ1Ig" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.bing.com/ck/a?!&&p=693acc923b9229139a268bcd14b1b993c46875f85ffb5378012a6b76873ca569JmltdHM9MTc2NDI4ODAwMA&ptn=3&ver=2&hsh=4&fclid=0b53eabb-900f-65d7-2571-fcfc91e064ab&psq=linkedin&u=a1aHR0cHM6Ly93d3cubGlua2VkaW4uY29tLw" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </section>
+        </div> </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MedMinder App. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const pageSections = document.querySelectorAll('.page-content-section');
+
+            function showPage(pageId) {
+                pageSections.forEach(section => {
+                    section.style.display = 'none'; // Hide all sections
+                });
+                document.getElementById(pageId).style.display = 'block'; // Show the target section
+            }
+
+            // Add click event listeners to navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // Prevent default link behavior (scrolling/reloading)
+                    const targetPageId = this.dataset.page; // Get the page ID from data-page attribute
+                    showPage(targetPageId);
+                });
+            });
+
+            // Initially show the home page
+            showPage('home-content');
+        });
+    </script>
+</body>
+</html>
